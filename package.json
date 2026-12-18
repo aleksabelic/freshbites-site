@@ -1,0 +1,1 @@
+{"name":"freshbites","type":"module","private":true,"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"@fontsource/bebas-neue":"^5.3.1","@fontsource/josefin-slab":"^5.3.1","@fontsource/rock-salt":"^5.3.1","astro":"^7.5.2"}}

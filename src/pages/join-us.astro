@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Careers" description="Join the Fresh Bites team in Portland, Oregon.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Careers</p>
+      <h1 class="script">Join us</h1>
+      <p>We’re a small Portland team changing how people eat at work and at home.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap prose" style="text-align:center">
+      <h2 class="script" style="color:var(--green)">No open roles right now</h2>
+      <p>We’re always glad to hear from people who care about good food, operations and technology. Send your résumé and
+        a few lines about yourself, and we’ll be in touch when something fits.</p>
+      <a class="btn" href={`mailto:${site.email}?subject=Careers%20at%20Fresh%20Bites`}>Email your résumé</a>
+    </div>
+  </section>
+</Base>

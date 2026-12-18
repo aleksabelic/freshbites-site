@@ -1,0 +1,97 @@
+---
+import '@fontsource/josefin-slab/400.css';
+import '@fontsource/josefin-slab/600.css';
+import '@fontsource/josefin-slab/700.css';
+import '@fontsource/rock-salt/400.css';
+import '@fontsource/bebas-neue/400.css';
+import '../styles/global.css';
+import { site, navLeft, navRight } from '../data/site.js';
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const path = Astro.url.pathname;
+const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href.split('#')[0]));
+const allNav = [...navLeft, ...navRight];
+const socials = site.social.filter((s) => s.href);
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={new URL(path, site.url ?? Astro.site)} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={new URL('/img/logo.webp', Astro.site)} />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <nav class="nav nav-left" aria-label="Primary">
+        <ul>
+          {navLeft.map((item) => (
+            <li class={item.children ? 'has-sub' : ''}>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+              {item.children && (
+                <ul class="sub">{item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="brand" href="/" aria-label="Fresh Bites home">
+        <img src="/img/logo.webp" alt="Fresh Bites" width="84" height="69" />
+      </a>
+      <nav class="nav nav-right" aria-label="Secondary">
+        <ul>
+          {navRight.map((item) => (
+            <li class={item.children ? 'has-sub' : ''}>
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+              {item.children && (
+                <ul class="sub">{item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <details class="mobile-nav">
+        <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+        <ul>
+          {allNav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+              {item.children && <ul>{item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>}
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-col">
+        <p class="footer-label">Partnership Inquiries</p>
+        <a class="btn" href="/contact/">Get in Touch</a>
+      </div>
+      <div class="footer-col">
+        <img src="/img/logo.webp" alt="Fresh Bites" width="140" height="115" loading="lazy" />
+      </div>
+      <div class="footer-col">
+        <p class="footer-label">Contact</p>
+        <p>{site.address[0]}<br />{site.address[1]}</p>
+        <p><a href={site.phoneHref}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        {socials.length > 0 && (
+          <ul class="social">{socials.map((s) => <li><a href={s.href} rel="noopener">{s.label}</a></li>)}</ul>
+        )}
+      </div>
+    </div>
+    <p class="copy">© {new Date().getFullYear()} Fresh Bites. Live Life Fresh.</p>
+  </footer>
+</body>
+</html>

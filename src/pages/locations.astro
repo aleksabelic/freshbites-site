@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+// Add live machine locations here as they open, e.g. { name: 'Building name', area: 'Pearl District, Portland', hours: '24/7' }
+const locations = [];
+---
+<Base title="Locations" description="Where to find Fresh Bites smart vending machines, and how to get one at your property.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Locations</p>
+      <h1 class="script">Find Fresh Bites</h1>
+      <p>Fresh Bites machines serve apartment buildings, offices, campuses and other busy spaces across the Portland area.</p>
+    </div>
+  </section>
+
+  {locations.length > 0 && (
+    <section class="section">
+      <div class="wrap cards">
+        {locations.map((l) => <div class="card"><h3>{l.name}</h3><p>{l.area}<br />{l.hours}</p></div>)}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap split">
+      <img src="/img/machine.webp" width="528" height="774" loading="lazy" alt="Fresh Bites smart vending machine" style="max-width:300px;margin-inline:auto" />
+      <div>
+        <p class="eyebrow">Get a machine</p>
+        <h2 class="script" style="color:var(--green)">Bring Fresh Bites to your building</h2>
+        <p>Property managers and owners get a modern amenity that tenants love, with no operating effort:</p>
+        <ul>
+          <li>Extra revenue from shared food sales</li>
+          <li>Happier, healthier tenants and employees</li>
+          <li>Lower food-service costs than a café or catering</li>
+          <li>A standout feature for attracting new tenants</li>
+          <li>Usage data that shows what your community wants</li>
+        </ul>
+        <a class="btn" href="/contact/">Request a machine</a>
+      </div>
+    </div>
+  </section>
+</Base>

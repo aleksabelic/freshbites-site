@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site.js';
+---
+<Base title="Contact us" description="Get in touch with Fresh Bites about partnerships, new machines, orders or anything else.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Contact us</p>
+      <h1 class="script">Let’s talk</h1>
+      <p>Partnerships, new machines, menu requests or questions: one inbox reaches the whole team.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <h2 class="script" style="color:var(--green)">Email us</h2>
+        <p style="font-size:1.4rem"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <a class="btn" href={`mailto:${site.email}`}>Send an email</a>
+        <h2 class="script" style="color:var(--green);margin-top:48px">Visit or call</h2>
+        <p>{site.address[0]}<br />{site.address[1]}</p>
+        <p><a href={site.phoneHref}>{site.phone}</a></p>
+      </div>
+      <img src="/img/croissant.webp" width="700" height="467" loading="lazy" alt="A fresh croissant sandwich" />
+    </div>
+  </section>
+</Base>

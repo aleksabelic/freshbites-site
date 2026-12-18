@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+const categories = [
+  { name: 'Salads', text: 'Tortellini salad, falafel bowls, pesto pasta and Greek orzo.' },
+  { name: 'Sushi', text: 'A rotating selection of rolls and plates, many gluten-free.' },
+  { name: 'Sandwiches & wraps', text: 'Fresh croissants, egg salad, turkey bacon club and buffalo-style chicken wraps.' },
+  { name: 'Sides & snacks', text: 'Hummus, veggie cups, fruit and guilt-free snacks.' },
+  { name: 'Desserts', text: 'Sweet treats like chocolate-dipped shortbread.' },
+  { name: 'Drinks', text: 'All-natural juices, smoothies, lemonades and sparkling water.' },
+];
+const partners = [
+  {
+    name: 'Origami Catering', url: 'https://origamicatering.com/',
+    text: 'Portland’s only full-service sushi wholesaler, rolling sushi in North Portland for grocery stores, hospitals, university cafés and Fresh Bites. Its all-natural Asian-inspired line includes many gluten-free options and meets FDA wholesale sushi standards. Founder Casey Bonsi trained under Seattle sushi master Shiro Kashiba.',
+  },
+  {
+    name: 'Trazza Fine Lebanese Food', url: 'https://www.trazzafoods.com/',
+    text: 'A family-owned Tualatin, Oregon company making falafel, tabbouleh, stuffed grape leaves, baba ghanouj, a dozen flavours of hummus, grab-and-go wraps and more, for over 100 stores and businesses across Portland, Vancouver and Salem.',
+  },
+  {
+    name: 'United Salad', url: 'https://www.unitedsalad.com/',
+    text: 'A four-generation, family-owned produce supplier serving the West Coast from Seattle to Redding, with conventional and organic produce and custom-cut fruit and vegetables.',
+  },
+];
+---
+<Base title="Food" description="Fresh salads, sushi, sandwiches, wraps, sides, desserts and drinks from local Pacific Northwest partners.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Food</p>
+      <h1 class="script">Fully customizable, healthy food</h1>
+      <p>Locally prepared meals for every taste and diet, stocked fresh and kept at the perfect temperature.</p>
+    </div>
+  </section>
+
+  <section class="section" id="menus">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Menus</p>
+          <h2 class="script" style="color:var(--green)">What’s inside</h2>
+          <p>Every machine’s menu is tailored to its location. Here’s a taste of what you’ll find:</p>
+        </div>
+        <div style="display:flex;gap:16px;justify-content:center;align-items:end">
+          <img src="/img/pesto-pasta.webp" width="356" height="351" loading="lazy" alt="Pesto pasta salad" style="width:46%" />
+          <img src="/img/greek-orzo.webp" width="379" height="399" loading="lazy" alt="Greek orzo salad" style="width:46%" />
+        </div>
+      </div>
+      <div class="cards" style="margin-top:40px">
+        {categories.map((c) => <div class="card"><h3>{c.name}</h3><p>{c.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream" id="partners">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Partners</p>
+        <h2 class="script">Made by local favourites</h2>
+        <p>We work with Pacific Northwest food makers we’re proud to stock.</p>
+      </div>
+      <div class="cards">
+        {partners.map((p) => (
+          <div class="card">
+            <h3>{p.name}</h3>
+            <p>{p.text}</p>
+            <a href={p.url} rel="noopener">Visit {p.name.split(' ')[0]} →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose" style="text-align:center">
+      <h2 class="script" style="color:var(--green)">Have a request?</h2>
+      <p>Tell us what you’d like to see in your machine and we’ll work it into the menu.</p>
+      <a class="btn" href="/contact/">Get in Touch</a>
+    </div>
+  </section>
+</Base>
