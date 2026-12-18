@@ -5,9 +5,9 @@ export const site = {
   description:
     'Fresh Bites smart vending machines bring fresh, healthy meals to apartment lobbies, offices and campuses 24/7/365.',
   email: 'info@freshbites.co',
-  phone: '+1.206.356.8777',
-  phoneHref: 'tel:+12063568777',
-  address: ['5319 SW Westgate Dr., Suite 207', 'Portland, OR 97221'],
+  phone: '(503) 546-4049',
+  phoneHref: 'tel:+15035464049',
+  address: ['5319 SW Westgate Dr., Suite 123', 'Portland, OR 97221'],
   // Exact profile URLs still to be confirmed from the archived page. Links are hidden until set.
   social: [
     { label: 'Facebook', href: '' },
